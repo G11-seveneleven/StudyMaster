@@ -1,0 +1,160 @@
+.page-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: #1a202c;
+}
+
+.page-subtitle {
+    color: #64748b;
+    margin-top: 10px;
+    margin-bottom: 32px;
+}
+
+.summary-card {
+    width: 340px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 40px;
+}
+
+.count,
+.summary-count {
+    font-size: 52px;
+    color: #004bb1;
+    font-weight: bold;
+    margin: 16px 0;
+}
+
+.count span,
+.summary-count span {
+    font-size: 22px;
+    color: #64748b;
+}
+
+.progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.bar,
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #004bb1;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.urgent-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.task-card.urgent,
+.urgent-card {
+    background: white;
+    border-left: 6px solid #dc2626;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.badge,
+.badge-danger {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.task-card h3,
+.schedule-card h3 {
+    margin-bottom: 8px;
+}
+
+.task-card p,
+.schedule-card p {
+    color: #64748b;
+}
+
+.task-footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.task-footer strong {
+    color: #dc2626;
+    white-space: nowrap;
+}
+
+.upcoming-title {
+    margin-bottom: 20px;
+}
+
+.upcoming-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.schedule-card {
+    background: white;
+    border-left: 4px solid #004bb1;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.schedule-footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.remain {
+    background: #e2e8f0;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.empty-state {
+    background: white;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 28px;
+    color: #64748b;
+}
+
+.fab {
+    position: fixed;
+    right: 40px;
+    bottom: 40px;
+    width: 64px;
+    height: 64px;
+    border: none;
+    border-radius: 50%;
+    background: #004bb1;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}

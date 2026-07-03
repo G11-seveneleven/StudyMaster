@@ -1,0 +1,161 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", Meiryo, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f6f9;
+    color: #1f2937;
+}
+
+.container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+}
+
+.left-panel {
+    background: linear-gradient(135deg, #003b93 0%, #0056cc 100%);
+    color: white;
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left-panel h1 {
+    font-size: 42px;
+    margin-bottom: 24px;
+}
+
+.description {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+    opacity: 0.95;
+}
+
+.feature {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.16);
+    font-size: 24px;
+}
+
+.feature h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.feature p {
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.login-box {
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px;
+}
+
+.login-box h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #004bb1;
+}
+
+.login-box > p {
+    color: #64748b;
+    margin-bottom: 32px;
+}
+
+form label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    height: 48px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #004bb1;
+}
+
+.password-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.password-header a,
+.signup a {
+    color: #004bb1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.remember {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.remember label {
+    margin: 0;
+    font-weight: 400;
+}
+
+button {
+    width: 100%;
+    height: 50px;
+    background: #004bb1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.divider {
+    margin: 28px 0;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.signup {
+    text-align: center;
+    color: #64748b;
+}
+
+.signup p {
+    margin-bottom: 8px;
+}

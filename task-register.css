@@ -1,0 +1,121 @@
+.register-container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+.register-container h1 {
+    color: #004bb1;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    height: 48px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0 15px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #004bb1;
+}
+
+.btn-submit {
+    width: 100%;
+    height: 52px;
+    background: #004bb1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.complete-body {
+    background: #f4f6f9;
+}
+
+.complete-page {
+    text-align: center;
+    max-width: 760px;
+    margin: 90px auto 0;
+    padding: 0 24px;
+}
+
+.complete-icon {
+    font-size: 82px;
+    color: #004bb1;
+    margin-bottom: 20px;
+}
+
+.complete-page h1 {
+    font-size: 34px;
+    color: #1a202c;
+    margin-bottom: 12px;
+}
+
+.complete-page p {
+    color: #64748b;
+}
+
+.complete-card {
+    background: white;
+    margin: 36px auto;
+    padding: 32px 40px;
+    border-radius: 12px;
+    text-align: left;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+.complete-card div {
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.complete-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-home,
+.btn-next {
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.btn-home {
+    background: #004bb1;
+    color: white;
+}
+
+.btn-next {
+    border: 1px solid #004bb1;
+    color: #004bb1;
+    background: white;
+}
