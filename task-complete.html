@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMaster - 登録完了</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f8fafc;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        /* --- サイドバー --- */
+        .sidebar {
+            width: 240px;
+            background-color: #f1f5f9;
+            border-right: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 16px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #0256cc;
+            margin-bottom: 8px;
+            padding-left: 12px;
+        }
+
+        .portal-name {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 32px;
+            padding-left: 12px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .nav-item.active {
+            background-color: transparent;
+            color: #475569;
+        }
+
+        .add-task-btn {
+            background-color: #0256cc;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            margin-top: auto;
+        }
+
+        /* --- メインコンテンツ --- */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        /* ヘッダー */
+        .header {
+            height: 64px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            flex-shrink: 0;
+        }
+
+        .header-brand {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0256cc;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 12px;
+            color: #94a3b8;
+            width: 16px;
+            height: 16px;
+        }
+
+        .search-bar input {
+            padding: 8px 12px 8px 36px;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            font-size: 13px;
+            width: 260px;
+            outline: none;
+            background-color: #f8fafc;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #475569;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* コンテンツエリア：登録完了メッセージ */
+        .content-container {
+            padding: 60px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        /* 成功チェックサークル */
+        .success-circle {
+            width: 64px;
+            height: 64px;
+            background-color: #dbeafe;
+            color: #0256cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .success-circle i {
+            width: 32px;
+            height: 32px;
+        }
+
+        .complete-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0256cc;
+            margin-bottom: 12px;
+        }
+
+        .complete-subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 36px;
+        }
+
+        /* 登録された課題カード */
+        .registered-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px 32px;
+            width: 100%;
+            max-width: 600px;
+            text-align: left;
+            position: relative;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .badge-blue {
+            background-color: #e0f2fe;
+            color: #0256cc;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .card-menu {
+            color: #94a3b8;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .registered-card-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 24px;
+        }
+
+        /* 課題のプロパティ */
+        .card-props {
+            display: flex;
+            gap: 48px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .prop-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .prop-label {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .prop-val {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .prop-val i {
+            width: 16px;
+            height: 16px;
+            color: #64748b;
+        }
+
+        /* リマインダー表記 */
+        .reminder-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .reminder-text {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .reminder-text i {
+            width: 14px;
+            height: 14px;
+        }
+
+        .avatars-overlap {
+            display: flex;
+            align-items: center;
+        }
+
+        .avatar-mini {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            background-color: #cbd5e1;
+            margin-left: -8px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* アクションボタン群 */
+        .actions-row {
+            display: flex;
+            gap: 16px;
+            width: 100%;
+            max-width: 420px;
+            justify-content: center;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-filled {
+            background-color: #003087; /* 濃いブルー */
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-filled:hover {
+            background-color: #022466;
+        }
+
+        .btn-bordered {
+            background-color: #ffffff;
+            color: #0256cc;
+            border: 1.5px solid #0256cc;
+        }
+
+        .btn-bordered:hover {
+            background-color: #f0f9ff;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo">Student Hub</div>
+            <div class="portal-name">University Portal</div>
+            <nav class="nav-list">
+                <a href="#" class="nav-item">
+                    <i data-lucide="home"></i>
+                    <span>ホーム</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="calendar"></i>
+                    <span>カレンダー</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="graduation-cap"></i>
+                    <span>課題管理</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>設定</span>
+                </a>
+            </nav>
+        </div>
+        <button class="add-task-btn">
+            <i data-lucide="plus"></i>
+            <span>課題を追加</span>
+        </button>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="header-brand">StudyMaster</div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="課題を検索...">
+                </div>
+                <button class="icon-btn"><i data-lucide="bell"></i></button>
+                <button class="icon-btn"><i data-lucide="user"></i></button>
+            </div>
+        </header>
+
+        <div class="content-container">
+            
+            <div class="success-circle">
+                <i data-lucide="check"></i>
+            </div>
+
+            <h2 class="complete-title">登録が完了しました！</h2>
+            <p class="complete-subtitle">課題を登録しました。計画的に学習を進めましょう。</p>
+
+            <div class="registered-card">
+                <div class="card-top">
+                    <span class="badge-blue">新しい課題</span>
+                    <button class="card-menu"><i data-lucide="file-text"></i></button>
+                </div>
+                <h3 class="registered-card-title" id="taskTitle">
+                    マクロ経済学 中間レポート</h3>
+                
+                <div class="card-props">
+                    <div class="prop-item">
+                        <span class="prop-label">科目</span>
+                        <div class="prop-val">
+                            <i data-lucide="book"></i>
+                            <span id="subjectName">経済学</span>
+                        </div>
+                    </div>
+                    <div class="prop-item">
+                        <span class="prop-label">締切日時</span>
+                        <div class="prop-val">
+                            <i data-lucide="calendar" style="color: #ef4444;"></i>
+                            <span id="deadlineInfo">11月24日 (金) 23:59</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reminder-row">
+                    <div class="reminder-text">
+                        <i data-lucide="clock"></i>
+                        <span>48時間前にリマインダーを設定しました</span>
+                    </div>
+                    <div class="avatars-overlap">
+                        <div class="avatar-mini" style="background-color:#94a3b8;"></div>
+                        <div class="avatar-mini" style="background-color:#475569;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <button id="homeBtn" class="btn-action btn-filled">
+                    <i data-lucide="layout-grid"></i>
+                    <span>ホームに戻る</span>
+                </button>
+                <button id="continueBtn" class="btn-action btn-bordered">
+                    <i data-lucide="plus-square"></i>
+                    <span>続けて登録する</span>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="task-register.js"></script>
+
+</body>
+</html>

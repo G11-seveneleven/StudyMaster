@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMaster - 課題登録</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f8fafc;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        /* --- サイドバー --- */
+        .sidebar {
+            width: 240px;
+            background-color: #f1f5f9;
+            border-right: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 16px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-top-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 24px;
+            padding-left: 12px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 24px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-info .uid {
+            font-size: 13px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .user-info .dept {
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .nav-item.active {
+            background-color: transparent;
+            color: #475569;
+        }
+
+        .add-task-btn {
+            background-color: #0256cc;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            margin-top: auto;
+        }
+
+        /* --- メインコンテンツ --- */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        /* ヘッダー */
+        .header {
+            height: 64px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .header-brand {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-nav-link {
+            font-size: 14px;
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 500;
+            padding-bottom: 4px;
+        }
+
+        .header-nav-link.active {
+            color: #0256cc;
+            border-bottom: 2px solid #0256cc;
+            font-weight: bold;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #475569;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* コンテンツエリア */
+        .content-container {
+            padding: 32px;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 32px;
+        }
+
+        /* フォームカード */
+        .form-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-row-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .form-label span {
+            color: #ef4444;
+            margin-left: 4px;
+        }
+
+        /* 入力UI共通 */
+        .input-field {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background-color: #ffffff;
+            color: #0f172a;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: #0256cc;
+        }
+
+        .input-field::placeholder {
+            color: #94a3b8;
+        }
+
+        select.input-field {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        textarea.input-field {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* ボタンエリア */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel {
+            background-color: #ffffff;
+            color: #64748b;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-cancel:hover {
+            background-color: #f8fafc;
+        }
+
+        .btn-submit {
+            background-color: #0256cc;
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- サイドバー -->
+    <aside class="sidebar">
+        <div class="sidebar-top-group">
+            <div class="logo">StudyMaster</div>
+            <div class="user-profile">
+                <div class="avatar"><i data-lucide="user"></i></div>
+                <div class="user-info">
+                    <div class="uid">2024CS001</div>
+                    <div class="dept">工学部 情報工学科</div>
+                </div>
+            </div>
+            <nav class="nav-list">
+                <a href="#" class="nav-item">
+                    <i data-lucide="home"></i>
+                    <span>ホーム</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="calendar"></i>
+                    <span>カレンダー</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="bar-chart-2"></i>
+                    <span>成績管理</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>設定</span>
+                </a>
+            </nav>
+        </div>
+        <button class="add-task-btn">
+            <i data-lucide="plus"></i>
+            <span>新規課題を追加</span>
+        </button>
+    </aside>
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+        <!-- ヘッダー -->
+        <header class="header">
+            <div class="header-left">
+                <div class="header-brand">StudyMaster</div>
+                <nav class="header-nav">
+                    <a href="#" class="header-nav-link">ダッシュボード</a>
+                    <a href="#" class="header-nav-link active">課題登録</a>
+                    <a href="#" class="header-nav-link">科目一覧</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn"><i data-lucide="bell"></i></button>
+                <button class="icon-btn"><i data-lucide="user"></i></button>
+            </div>
+        </header>
+
+        <!-- コンテンツコンテナ -->
+        <div class="content-container">
+            <h2 class="page-title">新規課題登録</h2>
+            <p class="page-subtitle">新しく出題された課題の情報を入力してください。</p>
+
+            <!-- フォームカード -->
+            <div class="form-card">
+                <form id="taskForm" class="form-grid">
+                    
+                    <!-- 課題名 -->
+                    <div class="form-group">
+                        <label class="form-label">課題名<span>*</span></label>
+                        <input
+                           type="text"
+                           id="taskName"
+                           class="input-field"
+                           placeholder="例: マクロ経済学 中間レポート">
+                    </div>
+
+                    <!-- 科目と締切日の並び -->
+                    <div class="form-row-two">
+                        <!-- 対象科目 -->
+                        <div class="form-group">
+                            <label class="form-label">対象科目<span>*</span></label>
+                            <select
+                                id="subject"
+                                class="input-field">
+                                <option value="" disabled selected>科目を選択してください</option>
+                                <option value="1">経済学</option>
+                                <option value="2">アルゴリズム論</option>
+                                <option value="3">コンピュータサイエンス基礎</option>
+                            </select>
+                        </div>
+                        
+                        <!-- 締切日時 -->
+                        <div class="form-group">
+                            <label class="form-label">締切日時<span>*</span></label>
+                            <input
+                                type="datetime-local" 
+                                id="deadline"
+                                class="input-field">
+                        </div>
+                    </div>
+
+                    <!-- 詳細メモ -->
+                    <div class="form-group">
+                        <label class="form-label">詳細メモ</label>
+                        <textarea class="input-field" placeholder="課題の要件や参考資料のページ数などをメモできます..."></textarea>
+                    </div>
+
+                    <!-- アクションボタン -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel">キャンセル</button>
+                        <button type="submit" class="btn btn-submit">
+                            <i data-lucide="plus"></i>
+                            <span>課題を登録する</span>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script src="task-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMaster - ログイン</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #e0f2fe 0%, #f8fafc 90%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1100px;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 80px;
+        }
+
+        /* --- 左側：紹介セクション --- */
+        .info-section {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 32px;
+            font-weight: 800;
+            color: #0256cc;
+            margin-bottom: 24px;
+        }
+
+        .brand i {
+            width: 36px;
+            height: 36px;
+        }
+
+        .tagline {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #475569;
+            margin-bottom: 48px;
+        }
+
+        /* 機能特徴リスト */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-text h3 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .feature-text p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* --- 右側：ログインフォーム --- */
+        .login-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 48px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header h2 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #475569;
+        }
+
+        .forgot-link {
+            font-size: 11px;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            color: #94a3b8;
+            width: 18px;
+            height: 18px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #94a3b8;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #1d4ed8;
+        }
+
+        .input-wrapper .toggle-password {
+            position: absolute;
+            right: 14px;
+            left: auto;
+            cursor: pointer;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #475569;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #0256cc;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .submit-btn i {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* 区切り線 */
+        .divider {
+            position: relative;
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background-color: #e2e8f0;
+            z-index: 1;
+        }
+
+        .divider-text {
+            position: relative;
+            background-color: #ffffff;
+            padding: 0 12px;
+            font-size: 11px;
+            color: #94a3b8;
+            z-index: 2;
+        }
+
+        /* フッター登録動線 */
+        .register-footer {
+            text-align: center;
+        }
+
+        .register-footer p {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .register-link {
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .register-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="info-section">
+            <div class="brand">
+                <i data-lucide="graduation-cap"></i>
+                <span>StudyMaster</span>
+            </div>
+            <p class="tagline">
+                学修のプロセスを、もっとシンプルに、もっと確実に。<br>
+                アカデミックな達成を支援する統合管理プラットフォーム。
+            </p>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon"><i data-lucide="layout-grid"></i></div>
+                    <div class="feature-text">
+                        <h3>進捗の視覚化</h3>
+                        <p>複雑な課題スケジュールをカード形式で整理<br>優先順位が一目で分かります</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i data-lucide="bell"></i></div>
+                    <div class="feature-text">
+                        <h3>締切通知</h3>
+                        <p>あなたの目標達成を強力にバックアップ<br>提出忘れを防ぎます</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i data-lucide="smartphone"></i></div>
+                    <div class="feature-text">
+                        <h3>マルチデバイス対応</h3>
+                        <p>PCでもスマホでも、いつでもどこでも確認可能。キャンパスライフをシームレスに。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-card">
+            <div class="login-header">
+                <h2>ログイン</h2>
+                <p>システムをご利用いただくには認証が必要です</p>
+            </div>
+
+            <form id ="loginForm">
+                <div class="form-group">
+                    <div class="form-label-row">
+                        <label class="form-label">電話番号またはメールアドレス</label>
+                    </div>
+                    <div class="input-wrapper">
+                        <i data-lucide="mail"></i>
+                        <input
+                            id="emal"
+                            type="text"
+                            placeholder="name@university.ac.jp"
+                            value="name@university.ac.jp">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label-row">
+                        <label class="form-label">パスワード</label>
+                        <a href="#" class="forgot-link">パスワードを忘れた場合</a>
+                    </div>
+                    <div class="input-wrapper">
+                        <i data-lucide="lock"></i>
+                        <input 
+                            id="password"
+                            type="password"
+                            value="••••••••">
+                        <i data-lucide="eye" class="toggle-password"></i>
+                    </div>
+                </div>
+
+                <label class="remember-me">
+                    <input type="checkbox">
+                    <span>ログイン状態を保持する</span>
+                </label>
+
+                <button type="submit" class="submit-btn">
+                    <span>ログイン</span>
+                    <i data-lucide="log-in"></i>
+                </button>
+            </form>
+
+            <div class="divider">
+                <span class="divider-text">その他のログイン方法</span>
+            </div>
+
+            <div class="register-footer">
+                <p>アカウントをお持ちでないですか？</p>
+                <a href="#" class="register-link">
+                    <span>新規ユーザー登録</span>
+                    <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
